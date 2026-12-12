@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6efe3;--card:#fffaf1;--ink:#3b2a20;--mute:#8a7667;--line:#eadfce;--sage:#7d9a7e;--sage-d:#4f6a50;--sage-l:#e0eadc;--shadow:0 1px 2px rgba(59,42,32,.06),0 8px 20px rgba(59,42,32,.07);--w:#7d9a7e;--h:#a77f9b;--c:#d1a24a;--p:#6f8fab;--on:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1e1713;--card:#2a211b;--ink:#f1e6d6;--mute:#b3a08e;--line:#3d3027;--sage:#8fb190;--sage-d:#b2cfb3;--sage-l:#33423a;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 20px rgba(0,0,0,.25);--on:#1e1713}}
+:root[data-theme="dark"]{--bg:#1e1713;--card:#2a211b;--ink:#f1e6d6;--mute:#b3a08e;--line:#3d3027;--sage:#8fb190;--sage-d:#b2cfb3;--sage-l:#33423a;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 20px rgba(0,0,0,.25);--on:#1e1713}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.45 Figtree,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+#root{max-width:880px;margin:0 auto;padding:18px 14px 48px}
+h1,h2{font-family:Fraunces,Georgia,serif;margin:0;font-weight:650;letter-spacing:-.01em}
+h1{font-size:27px;line-height:1.15}h2{font-size:19px}
+.sub{color:var(--mute);font-size:13px}
+.card{background:var(--card);border-radius:24px;padding:18px;box-shadow:var(--shadow);margin-bottom:14px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.gear{border:0;background:var(--card);color:var(--mute);width:38px;height:38px;border-radius:50%;font-size:18px;cursor:pointer;box-shadow:var(--shadow);flex:none}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:9px 11px;min-width:0;width:100%}
+textarea{resize:vertical;line-height:1.5}
+.focus{margin-top:14px}.focus input{font-family:Fraunces,Georgia,serif;font-size:17px;background:var(--card);margin-top:4px}
+.bar{height:12px;border-radius:99px;background:var(--sage-l);overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;background:var(--sage);border-radius:99px;transition:width .35s}
+.row{display:flex;gap:8px;align-items:center}.wrap{flex-wrap:wrap}
+.btn{border:0;background:var(--sage);color:var(--on);border-radius:12px;padding:9px 14px;font-weight:600;white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--sage-d);border:1px solid var(--line)}
+.btn.danger{background:transparent;color:#a4503f;border:1px solid var(--line)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:12px 0 4px}
+.tab{border:0;background:var(--bg);color:var(--mute);border-radius:14px;padding:8px 0;flex:1;min-width:44px;font-weight:600}
+.tab.on{background:var(--sage);color:var(--on)}
+.pill{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:99px;padding:4px 10px;font-size:12.5px;font-weight:600;background:color-mix(in srgb,var(--k) 24%,transparent);color:var(--ink)}
+.pill:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--k)}
+.k-w{--k:var(--w)}.k-e{--k:#d0894f}.k-m{--k:#9a86c7}.k-r{--k:#e0283a}.btn:disabled{opacity:.4;cursor:not-allowed}.pill:disabled{cursor:default}.k-h{--k:var(--h)}.k-c{--k:var(--c)}.k-p{--k:var(--p)}.k-a{--k:var(--mute)}
+.pill.off{background:transparent;box-shadow:inset 0 0 0 1px var(--line);color:var(--mute)}
+.item{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:14px;padding:10px 12px;margin-top:8px}
+.item .t{flex:1;min-width:0;overflow-wrap:anywhere}
+.time{font-weight:600;color:var(--sage-d);min-width:68px;font-size:13.5px}
+.ic{border:0;background:transparent;color:var(--mute);font-size:17px;padding:2px 6px;border-radius:8px}
+.chk{width:24px;height:24px;border-radius:8px;border:2px solid var(--sage);background:transparent;color:var(--on);flex:none;display:grid;place-items:center;font-size:14px;padding:0}
+.chk.on{background:var(--sage)}
+.done .t{text-decoration:line-through;color:var(--mute)}
+.star.on{color:#c4872b}
+.empty{color:var(--mute);text-align:center;padding:14px 0 6px;font-size:14px}
+.two{display:grid;gap:14px}.two .card{margin:0}
+@media(min-width:720px){.two{grid-template-columns:1fr 1fr;margin-bottom:14px}}
+.days .item{width:100%;border:2px solid transparent;text-align:left}
+.days .item.on{border-color:var(--sage);background:var(--sage-l)}
+.days b{min-width:42px}
+.chip{display:inline-flex;align-items:center;background:var(--sage-l);border-radius:99px;overflow:hidden}
+.chip button{border:0;background:transparent;padding:6px 8px 6px 12px;font-weight:600}
+.chip button+button{padding:6px 10px 6px 2px;color:var(--mute)}
+.scrim{position:fixed;inset:0;background:rgba(30,20,12,.5);display:grid;place-items:center;padding:16px;z-index:5}
+.modal{background:var(--card);border-radius:24px;padding:20px;width:100%;max-width:520px;max-height:90vh;overflow:auto;box-shadow:var(--shadow)}
+.modal textarea{height:220px;font:12px/1.4 ui-monospace,Menlo,monospace}
+.msg{font-size:13px;color:var(--sage-d);min-height:18px;margin:8px 0 0}
+html:root,html:root:not([data-theme="light"]),html:root[data-theme="dark"]{color-scheme:dark;--bg:#110e0c;--card:#1c1715;--ink:#eadfca;--mute:#a69883;--line:#32281f;--sage:#8a2b3d;--sage-d:#dcc08f;--sage-l:#2c1a1e;--on:#f4ead6;--w:#6f9a6b;--h:#b8566a;--c:#d9c3a0;--p:#8fa39a;--shadow:0 10px 24px rgba(0,0,0,.45);--zb:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='60' viewBox='0 0 100 60'%3E%3Crect width='100' height='60' fill='%23e3d3b4'/%3E%3Cg fill='%23120e0c'%3E%3Cpath d='M8 0Q20 18 18 34Q16 48 24 60L14 60Q8 46 10 32Q10 16 2 4Z'/%3E%3Cpath d='M40 0Q50 14 56 30Q60 44 72 60L60 60Q48 48 44 32Q40 16 30 2Z'/%3E%3Cpath d='M70 0Q82 12 90 28Q95 40 98 52L90 54Q84 42 78 30Q70 16 62 4Z'/%3E%3C/g%3E%3C/svg%3E");--zd:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23110e0c'/%3E%3Cg fill='%231a1410' transform='scale(1 1.67)'%3E%3Cpath d='M8 0Q20 18 18 34Q16 48 24 60L14 60Q8 46 10 32Q10 16 2 4Z'/%3E%3Cpath d='M40 0Q50 14 56 30Q60 44 72 60L60 60Q48 48 44 32Q40 16 30 2Z'/%3E%3Cpath d='M70 0Q82 12 90 28Q95 40 98 52L90 54Q84 42 78 30Q70 16 62 4Z'/%3E%3C/g%3E%3C/svg%3E")}
+body{background-color:var(--bg);background-image:var(--zd);background-size:var(--zs,100px 100px)}
+.card{border:1px solid var(--line)}
+.card::before{content:"";display:block;height:12px;margin:-18px -18px 14px;border-radius:24px 24px 0 0;background:var(--zb) 0 0/var(--zbs,50px 12px) repeat-x}
+header.card::before{height:64px;background-size:var(--zhs,100px 64px)}
+.bar i{background:linear-gradient(90deg,var(--sage),var(--w))}
+.chk.on{background:var(--w)}.star.on{color:var(--c)}.btn.danger{color:#e08a7c}
+.mg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.dw{text-align:center;color:var(--mute);font-size:12px}
+.cell{border:0;border-radius:12px;background:var(--bg);min-height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-weight:600;padding:0}
+.cell.today{box-shadow:inset 0 0 0 2px var(--c)}.cell.sel{background:var(--sage);color:var(--on)}
+.dots{display:flex;gap:3px;height:6px}.dots i{width:6px;height:6px;border-radius:50%;background:var(--k)}
+.rtabs{gap:8px}.rtabs .tab{padding:11px 0;font-size:14px}
+.pg{min-height:68vh;animation:slidein .28s ease-out}@keyframes slidein{from{opacity:0;transform:translateX(32px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.pg{animation:none}}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:14px}
+.slot{background:var(--bg);border-radius:18px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line)}
+.slot.add{border:2px dashed var(--line);background:transparent;justify-content:center;align-items:center}
+.lnk{border:0;background:none;color:var(--ink);font:inherit;font-weight:600;font-size:17px;text-align:left;text-decoration:underline;text-decoration-color:var(--sage);text-underline-offset:4px;padding:0}
+.fld{display:block;margin-top:16px}.fld b{display:block;margin-bottom:6px}.rt{font-family:Fraunces,Georgia,serif;font-size:24px;margin-top:14px}
+</style></head>
+<body><div id="root"></div>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script>
+const {useState,useEffect}=React;const html=htm.bind(React.createElement);
+const KEY='recipe-book-v1';
+const CATS=[['b','Breakfast'],['l','Lunch'],['d','Dinner'],['s','Snack']];
+const uid=()=>Math.random().toString(36).slice(2,9);
+function CBtn({className,label,armed='Tap again to confirm',onYes,aria}){
+ const [a,setA]=useState(false);
+ useEffect(()=>{if(!a)return;const t=setTimeout(()=>setA(false),3500);return()=>clearTimeout(t)},[a]);
+ return html`<button className=${className} aria-label=${aria||label} style=${a?{color:'#e08a7c',fontWeight:600}:null} onClick=${()=>a?(setA(false),onYes()):setA(true)}>${a?armed:label}</button>`}
+
+
+const seed=()=>({recipes:[
+['b','Overnight Oats','Creamy rolled oats soaked overnight in oat milk and chia, topped with berries and honey.','½ cup rolled oats\n½ cup oat milk\n1 tbsp chia seeds\nBerries and honey','1. Stir the oats, milk and chia together.\n2. Chill overnight.\n3. Top with berries and honey.'],
+['b','Veggie Omelet','Fluffy eggs folded around spinach, peppers and feta.'],['b','Blueberry Pancakes','Weekend stack with warm blueberry syrup.'],
+['l','Chicken Caesar Wrap','Grilled chicken, romaine and parmesan rolled in a warm tortilla.'],['l','Tomato Basil Soup','Silky roasted tomato soup, best with a grilled cheese.'],['l','Quinoa Power Bowl','Quinoa, roasted chickpeas, avocado and lemon tahini.'],
+['d','Sheet-Pan Salmon','Salmon, broccoli and potatoes roasted on one pan.'],['d','Veggie Stir-Fry','Crisp vegetables in a ginger garlic sauce over rice.'],['d','Spaghetti and Meatballs','Slow-simmered tomato sauce and tender meatballs.'],
+['s','Hummus and Veggies','Creamy hummus with carrots, cucumber and peppers.'],['s','Apple and Peanut Butter','Crisp apple slices with a spoonful of peanut butter.'],['s','Trail Mix','Nuts, dark chocolate and dried cranberries.']
+].map(([cat,title,desc,ing,steps])=>({id:uid(),cat,title,desc,ing:ing||'',steps:steps||''}))});
+const load=()=>{try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&Array.isArray(r.recipes))return r}catch(e){}return seed()};
+
+function Slots({list,onOpen,onAdd,onDel}){
+ const [v,setV]=useState(''),[ad,setAd]=useState(false);
+ const add=()=>{const t=v.trim();if(!t)return;onAdd(t);setV('');setAd(false)};
+ return html`<div className="slots">
+  ${list.map(r=>html`<div key=${r.id} className="slot"><button className="lnk" onClick=${()=>onOpen(r.id)}>${r.title}</button>
+   <div className="row" style=${{justifyContent:'flex-end'}}><${CBtn} className="ic" label="✕" armed="Delete?" aria="Delete meal" onYes=${()=>onDel(r.id)}/></div></div>`)}
+  <div className="slot add">${ad?html`<div style=${{width:'100%'}}><input autoFocus value=${v} placeholder="Meal name" onChange=${e=>setV(e.target.value)} onKeyDown=${e=>e.key==='Enter'&&add()}/><div className="row" style=${{marginTop:8}}><button className="btn" onClick=${add}>Add</button><button className="btn ghost" onClick=${()=>{setAd(false);setV('')}}>Cancel</button></div></div>`:html`<button className="lnk" onClick=${()=>setAd(true)}>+ Add a meal</button>`}</div></div>`}
+
+function App(){
+ const [s,setS]=useState(load),[tab,setTab]=useState('b'),[rid,setRid]=useState(null),[gear,setGear]=useState(false),[gm,setGm]=useState('');
+ const [zb,setZb]=useState(()=>{try{return localStorage.getItem('recipe-zebra')||''}catch(e){return ''}});
+ useEffect(()=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}},[s]);
+ useEffect(()=>{const st=document.documentElement.style;
+  if(zb){const x='url("'+zb+'")';st.setProperty('--zb',x);st.setProperty('--zd','linear-gradient(rgba(17,14,12,.84),rgba(17,14,12,.84)),'+x);st.setProperty('--zbs','cover');st.setProperty('--zhs','cover');st.setProperty('--zs','280px auto')}
+  else['--zb','--zd','--zbs','--zhs','--zs'].forEach(p=>st.removeProperty(p));
+  try{zb?localStorage.setItem('recipe-zebra',zb):localStorage.removeItem('recipe-zebra')}catch(e){}},[zb]);
+ const pick=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{try{const sc=Math.min(1,500/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);setZb(c.toDataURL('image/jpeg',.82));setGm('Zebra print updated.')}catch(x){setGm('Couldn’t use that image. Try a different photo.')}};im.onerror=()=>setGm('That file isn’t an image I can read.');im.src=r.result};r.readAsDataURL(f);e.target.value=''};
+
+ const upd=(id,p)=>setS(x=>({...x,recipes:x.recipes.map(r=>r.id===id?{...r,...p}:r)}));
+ const rec=rid&&s.recipes.find(r=>r.id===rid),lab=k=>(CATS.find(c=>c[0]===k)||[])[1];
+ const Fld=({k,l,rows,ph})=>html`<label className="fld"><b>${l}</b><textarea rows=${rows} value=${rec[k]} placeholder=${ph} onChange=${e=>upd(rec.id,{[k]:e.target.value})}/></label>`;
+ return html`<main>
+  <header className="card"><div className="top"><div><div className="sub">My kitchen</div><h1>Meals</h1></div><button className="gear" aria-label="Settings" onClick=${()=>setGear(true)}>⚙</button></div>
+   ${!rec&&html`<div className="tabs rtabs">${CATS.map(([k,l])=>html`<button key=${k} className=${'tab'+(k===tab?' on':'')} onClick=${()=>setTab(k)}>${l}</button>`)}</div>`}</header>
+  ${rec?html`<section className="card pg" key=${rec.id}>
+   <div className="top"><button className="btn ghost" onClick=${()=>{setTab(rec.cat);setRid(null)}}>← Back to ${lab(rec.cat)}</button><${CBtn} className="btn danger" label="Delete recipe" onYes=${()=>{setS(x=>({...x,recipes:x.recipes.filter(r=>r.id!==rec.id)}));setRid(null)}}/></div>
+   <input className="rt" value=${rec.title} aria-label="Recipe name" onChange=${e=>upd(rec.id,{title:e.target.value})}/>
+   <div className="row" style=${{marginTop:8}}><span className="sub">Category</span><select value=${rec.cat} style=${{width:'auto'}} onChange=${e=>upd(rec.id,{cat:e.target.value})}>${CATS.map(([k,l])=>html`<option key=${k} value=${k}>${l}</option>`)}</select></div>
+   <${Fld} k="desc" l="Description" rows=${5} ph="What is this dish, and why do you love it?"/>
+   <${Fld} k="ing" l="Ingredients" rows=${6} ph="One ingredient per line"/>
+   <${Fld} k="steps" l="Instructions" rows=${8} ph="Step by step"/>
+   <div className="sub" style=${{marginTop:12}}>Everything saves as you type.</div></section>`
+  :html`<section className="card pg" key=${tab}><h2>${lab(tab)}</h2><div className="sub">${s.recipes.filter(r=>r.cat===tab).length} saved</div>
+   <${Slots} list=${s.recipes.filter(r=>r.cat===tab)} onOpen=${setRid} onAdd=${t=>{const id=uid();setS(x=>({...x,recipes:[...x.recipes,{id,cat:tab,title:t,desc:'',ing:'',steps:''}]}));setRid(id)}} onDel=${id=>setS(x=>({...x,recipes:x.recipes.filter(r=>r.id!==id)}))}/></section>`}
+  ${gear&&html`<div className="scrim" onClick=${()=>setGear(false)}><div className="modal" role="dialog" aria-modal="true" aria-label="Settings" onClick=${e=>e.stopPropagation()}>
+   <div className="top"><h2>Settings</h2><button className="ic" aria-label="Close" onClick=${()=>setGear(false)}>✕</button></div>
+   <h2 style=${{fontSize:16,marginTop:12}}>Zebra print</h2><p className="sub">Upload a zebra fur photo or seamless texture. Saved in this browser only.</p>
+   <div className="row wrap"><label className="btn" style=${{cursor:'pointer'}}>Upload image<input type="file" accept="image/*" onChange=${pick} style=${{display:'none'}}/></label>${zb&&html`<button className="btn ghost" onClick=${()=>{setZb('');setGm('Back to the default pattern.')}}>Reset to default</button>`}</div>
+   <h2 style=${{fontSize:16,marginTop:18}}>Sample meals</h2><div className="row wrap"><${CBtn} className="btn danger" label="Clear sample meals" onYes=${()=>{setS({recipes:[]});setGm('Sample meals cleared.')}}/></div>
+   <p className="msg" role="status">${gm}</p></div></div>`}
+ </main>`}
+ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(App));
+</script></body></html>
